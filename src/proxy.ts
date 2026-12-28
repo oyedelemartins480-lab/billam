@@ -4,12 +4,22 @@ import { NextResponse, type NextRequest } from "next/server";
 const APP_PREFIXES = ["/dashboard", "/invoices", "/clients", "/items", "/settings", "/onboarding"];
 // The invoice builder works for guests: they only sign in when they send.
 const GUEST_ALLOWED = ["/invoices/new"];
+const OLD_HOST = "billam-six.vercel.app";
 
 /**
  * Refreshes the Supabase session cookie on every request and keeps
  * signed-out visitors out of the app. Authorization itself is enforced by RLS.
  */
 export async function proxy(request: NextRequest) {
+  // Billam moved from billam-six.vercel.app to its own domain. Send old links
+  // (invoices shared on WhatsApp, bookmarks) to the same page on the new address.
+  // API routes stay put so payment callbacks never hit a redirect.
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+  if (appUrl && request.nextUrl.hostname === OLD_HOST && !request.nextUrl.pathname.startsWith("/api/")) {
+    const target = new URL(request.nextUrl.pathname + request.nextUrl.search, appUrl);
+    if (target.hostname !== OLD_HOST) return NextResponse.redirect(target, 308);
+  }
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) return NextResponse.next();

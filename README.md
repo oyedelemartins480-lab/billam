@@ -2,6 +2,8 @@
 
 **Send a proper invoice in 60 seconds. Get paid on the same link.**
 
+**Live:** [billam.wmars.live](https://billam.wmars.live)
+
 Billam is an invoicing web app for Nigerian small businesses. You create a branded invoice from your phone, share it on WhatsApp or email, and your customer pays by card, bank transfer or USSD from the same link. Billam marks the invoice paid, sends a receipt, and chases late payers with reminders.
 
 ![Billam landing page](docs/screenshots/landing.png)
