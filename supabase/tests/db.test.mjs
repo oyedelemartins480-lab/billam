@@ -20,6 +20,8 @@ const c = new pg.Client({ host: "localhost", port: PORT, user: "postgres", passw
 await c.connect();
 
 const stubs = `
+create schema extensions; create extension pgcrypto schema extensions;
+set search_path to "$user", public, extensions;
 create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
 create schema auth; create schema storage;
 create table auth.users (id uuid primary key);
@@ -29,7 +31,7 @@ create table storage.buckets (id text primary key, name text, public boolean, fi
 create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text);
 alter table storage.objects enable row level security;
 create function storage.foldername(name text) returns text[] language sql as $$ select string_to_array(name, '/') $$;
-grant usage on schema public, auth, storage to anon, authenticated, service_role;
+grant usage on schema public, auth, storage, extensions to anon, authenticated, service_role;
 `;
 await c.query(stubs);
 for (const f of migrations) await c.query(fs.readFileSync(migrationsDir + f, "utf8"));

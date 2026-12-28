@@ -90,7 +90,7 @@ cp .env.example .env.local
 ### 2. Create the database (Supabase, free tier)
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor**, paste the contents of `supabase/migrations/0001_init.sql` and run it. If you use the Supabase CLI, run `supabase db push` instead.
+2. Tables are created for you: `npm run build` runs `scripts/migrate.mjs`, which applies every file in `supabase/migrations/` once, in order, using `POSTGRES_URL_NON_POOLING` (set automatically by Vercel's Supabase integration). To do it by hand instead, run the files in order in the Supabase SQL Editor.
 3. Under **Authentication → URL Configuration**, set the Site URL to your app URL and add `http://localhost:3000/auth/callback` (and your production URL's `/auth/callback`) to the Redirect URLs.
 4. Optional: enable **Google** under Authentication → Providers.
 5. Copy the project URL, the anon key and the service-role key into `.env.local`.
