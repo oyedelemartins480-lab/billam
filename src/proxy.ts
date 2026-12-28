@@ -14,6 +14,16 @@ export async function proxy(request: NextRequest) {
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) return NextResponse.next();
 
+  // If Supabase's redirect allow-list doesn't include /auth/callback, sign-in links
+  // land on the Site URL with ?code=…. Finish the sign-in instead of dropping it.
+  const authCode = request.nextUrl.searchParams.get("code");
+  if (authCode && request.nextUrl.pathname === "/") {
+    const callback = request.nextUrl.clone();
+    callback.pathname = "/auth/callback";
+    callback.search = `?code=${encodeURIComponent(authCode)}&next=/dashboard`;
+    return NextResponse.redirect(callback);
+  }
+
   let response = NextResponse.next({ request });
   const supabase = createServerClient(url, anon, {
     cookies: {
