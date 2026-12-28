@@ -19,6 +19,11 @@ export const metadata: Metadata = {
     locale: "en_NG",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Billam — Send a proper invoice in 60 seconds",
+    description: "Branded invoices, a pay link on every invoice, and automatic reminders. Built for Nigerian businesses.",
+  },
 };
 
 export const viewport: Viewport = {
