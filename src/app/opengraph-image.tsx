@@ -84,7 +84,7 @@ export default async function Image() {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <div style={{ fontSize: 15, color: MUTED, letterSpacing: 2 }}>INVOICE</div>
-                  <div style={{ fontSize: 24, fontWeight: 700, color: INK }}>Ada's Kitchen</div>
+                  <div style={{ fontSize: 24, fontWeight: 700, color: INK }}>Ada’s Kitchen</div>
                 </div>
                 <div style={{ display: "flex", fontSize: 15, fontWeight: 600, color: "#15803d", background: "#dcfce7", padding: "6px 14px", borderRadius: 999 }}>
                   Sent
