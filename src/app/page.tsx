@@ -3,6 +3,9 @@ import { ArrowRight, BellRing, CheckCircle2, CreditCard, FileCheck2, MessageCirc
 import { InvoicePaper } from "@/components/invoice/invoice-paper";
 import { LinkButton, Logo } from "@/components/ui";
 import { sampleInvoice } from "@/lib/sample";
+import { TEMPLATES } from "@/lib/templates";
+
+const SHOWCASE_COLOURS = ["#4F46E5", "#0F766E", "#9A3412", "#7C3AED", "#111827", "#B45309", "#0369A1"];
 import { formatMoney } from "@/lib/money";
 import { getUser } from "@/lib/data";
 
@@ -130,29 +133,30 @@ export default async function Landing() {
 
         {/* Templates */}
         <section className="border-y border-border bg-surface-2/60">
-          <div className="mx-auto max-w-6xl px-4 py-20 md:px-6">
-            <h2 className="text-3xl font-bold md:text-4xl">Three templates. Your logo, your colour.</h2>
+          <div className="mx-auto max-w-6xl px-4 pt-20 md:px-6">
+            <h2 className="text-3xl font-bold md:text-4xl">Seven templates. Your logo, your colour.</h2>
             <p className="mt-3 max-w-2xl text-lg text-muted">
-              Clean for everyday work, Bold for creatives, Classic for clients who like things formal.
+              From quiet and minimal to bold and corporate. Switch any time; every template shows the same facts, so nothing gets lost.
             </p>
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {(
-                [
-                  ["clean", "#4F46E5", "Clean"],
-                  ["bold", "#0F766E", "Bold"],
-                  ["classic", "#9A3412", "Classic"],
-                ] as const
-              ).map(([t, color, name]) => (
-                <figure key={t}>
-                  <div className="h-[340px] overflow-hidden rounded-lg [mask-image:linear-gradient(to_bottom,black_75%,transparent)]">
-                    <div className="origin-top-left scale-[0.62]" style={{ width: "161%" }}>
-                      <InvoicePaper invoice={sampleInvoice(t, color)} />
+          </div>
+          <div className="mx-auto max-w-6xl px-4 pb-20 md:px-6">
+            <ul className="-mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 md:-mx-6 md:px-6" aria-label="Invoice templates">
+              {TEMPLATES.map((t, i) => (
+                <li key={t.id} className="w-[260px] shrink-0 snap-start sm:w-[300px]">
+                  <figure>
+                    <div className="h-[340px] overflow-hidden rounded-lg [mask-image:linear-gradient(to_bottom,black_78%,transparent)] sm:h-[380px]">
+                      <div className="origin-top-left scale-50" style={{ width: "200%" }}>
+                        <InvoicePaper invoice={sampleInvoice(t.id, SHOWCASE_COLOURS[i % SHOWCASE_COLOURS.length])} />
+                      </div>
                     </div>
-                  </div>
-                  <figcaption className="mt-3 font-semibold">{name}</figcaption>
-                </figure>
+                    <figcaption className="mt-3">
+                      <span className="font-semibold">{t.name}</span>
+                      <span className="block text-sm text-muted">{t.bestFor}</span>
+                    </figcaption>
+                  </figure>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 

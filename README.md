@@ -24,7 +24,7 @@ The timing also matters. Nigeria's e-invoicing mandate (the NRS Merchant Buyer S
 
 - **60-second builder.** A live preview, saved clients and items that autofill, due-date presets, 7.5% VAT (added on top or included), discounts and delivery fees. It autosaves as you type.
 - **Try before signing up.** Visitors build an invoice as guests. It's saved on their device and restored right after they sign in to send it.
-- **Three templates.** Clean, Bold and Classic, each in the business's own logo and brand colour. The colour is picked from the logo automatically.
+- **Seven templates.** Clean, Bold, Classic, Modern, Minimal, Elegant and Corporate, each in the business's own logo and brand colour, picked from visual thumbnails. The colour is picked from the logo automatically.
 - **A customer page that gets paid.** A mobile-first `/i/…` page with a Paystack pay button, bank details with one-tap copy, a PDF download and a premium WhatsApp link preview (dynamic Open Graph image).
 - **Payments you can trust.** Webhooks are signature-checked and re-verified with Paystack, and recording is idempotent per reference. Part payments, manual transfer or cash entries with undo, and automatic receipts are all supported.
 - **Reminders.** Emails go out the day before the due date, on it, and 3 and 7 days late. They stop the moment the invoice is paid. Overdue status is flagged daily.
@@ -116,7 +116,7 @@ Import the repo into Vercel, add the same environment variables plus `CRON_SECRE
 
 ```bash
 npm run check     # typecheck + lint + unit tests
-npm run test:db   # starts a throwaway Postgres and runs the 22 database checks
+npm run test:db   # starts a throwaway Postgres and runs the 23 database checks
 ```
 
 The database suite runs the real migration and then proves these behaviours:

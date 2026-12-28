@@ -6,8 +6,9 @@ import pg from "pg";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 
-const migrationPath = process.argv[2] ?? new URL("../migrations/0001_init.sql", import.meta.url).pathname;
-const migration = fs.readFileSync(migrationPath, "utf8");
+// Every migration, in file-name order, exactly as a fresh project would get them.
+const migrationsDir = new URL("../migrations/", import.meta.url).pathname;
+const migrations = fs.readdirSync(migrationsDir).filter((f) => f.endsWith(".sql")).sort();
 const PORT = 54329 + Math.floor(Math.random() * 500);
 // initdb creates this folder itself.
 const dataDir = `/tmp/billam-pg-${Date.now()}`;
@@ -31,7 +32,7 @@ create function storage.foldername(name text) returns text[] language sql as $$ 
 grant usage on schema public, auth, storage to anon, authenticated, service_role;
 `;
 await c.query(stubs);
-await c.query(migration);
+for (const f of migrations) await c.query(fs.readFileSync(migrationsDir + f, "utf8"));
 await c.query(`grant all on all tables in schema public to authenticated, service_role;
   grant select on all tables in schema public to anon;
   grant usage, select on all sequences in schema public to authenticated, service_role;`);
@@ -196,6 +197,11 @@ await assert.rejects(
   /Client not found/,
 );
 ok("an invoice cannot reference another business's client");
+
+const tpl = await as(A, "authenticated", () => q(`insert into invoices (business_id, template) values ($1, 'corporate') returning template`, [bizA[0].id]));
+assert.equal(tpl[0].template, "corporate");
+await assert.rejects(as(A, "authenticated", () => q(`insert into invoices (business_id, template) values ($1, 'neon-pink')`, [bizA[0].id])));
+ok("new templates are accepted; unknown templates are refused");
 
 const ids = await q(`select public_id from invoices`);
 assert.ok(ids.every((r) => /^[2-9a-zA-Z]{12}$/.test(r.public_id)));

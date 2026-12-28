@@ -6,6 +6,8 @@ import { deleteAccount, updateBusiness, type ActionState } from "@/app/actions/b
 import { Button, Card, Field, Input, Select, Textarea } from "@/components/ui";
 import { BRAND_PRESETS, dominantColor } from "@/lib/color";
 import type { Business } from "@/lib/types";
+import type { TemplateId } from "@/lib/templates";
+import { TemplatePicker } from "@/components/invoice/template-picker";
 
 function Section({ id, title, description, children }: { id: string; title: string; description: string; children: React.ReactNode }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(updateBusiness, {});
@@ -41,6 +43,7 @@ export function SettingsForms({ business }: { business: Business }) {
   const [color, setColor] = useState(business.brand_color);
   const [logo, setLogo] = useState<string | null>(business.logo_url);
   const [vatRegistered, setVatRegistered] = useState(business.vat_registered);
+  const [template, setTemplate] = useState<TemplateId>(business.default_template);
 
   return (
     <div className="flex flex-col gap-6">
@@ -124,13 +127,7 @@ export function SettingsForms({ business }: { business: Business }) {
             </label>
           </div>
         </fieldset>
-        <Field label="Default template" htmlFor="s-tpl">
-          <Select id="s-tpl" name="default_template" defaultValue={business.default_template} className="sm:max-w-xs">
-            <option value="clean">Clean</option>
-            <option value="bold">Bold</option>
-            <option value="classic">Classic</option>
-          </Select>
-        </Field>
+        <TemplatePicker value={template} onChange={setTemplate} brand={color} name="default_template" label="Default template" />
       </Section>
 
       <Section id="payments" title="Getting paid" description="Bank details appear on invoices for customers who prefer to transfer.">

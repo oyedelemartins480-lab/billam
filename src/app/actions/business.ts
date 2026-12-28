@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getBusiness, getUser } from "@/lib/data";
 import { BusinessSchema, firstError } from "@/lib/schemas";
+import type { TemplateId } from "@/lib/templates";
 
 export type ActionState = { ok?: boolean; error?: string; fieldErrors?: Record<string, string> };
 
@@ -27,7 +28,7 @@ function formToBusiness(form: FormData) {
     account_name: str("account_name"),
     invoice_prefix: str("invoice_prefix") || undefined,
     default_due_days: str("default_due_days") || undefined,
-    default_template: (str("default_template") || undefined) as "clean" | "bold" | "classic" | undefined,
+    default_template: (str("default_template") || undefined) as TemplateId | undefined,
     default_notes: str("default_notes"),
     reminders_enabled: form.has("reminders_enabled_present") ? form.get("reminders_enabled") === "on" : undefined,
   };

@@ -1,7 +1,8 @@
 import type { VatMode } from "./money";
 
 export type InvoiceStatus = "draft" | "sent" | "viewed" | "partial" | "paid" | "overdue" | "void";
-export type TemplateId = "clean" | "bold" | "classic";
+import type { TemplateId } from "./templates";
+export type { TemplateId };
 
 export type Business = {
   id: string;

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TEMPLATE_IDS } from "./templates";
 
 const optionalText = (max: number) =>
   z
@@ -47,7 +48,7 @@ export const BusinessSchema = z.object({
     .regex(/^[A-Z0-9-]{1,8}$/, "Use up to 8 letters, numbers or dashes")
     .default("INV"),
   default_due_days: z.coerce.number().int().min(0).max(365).default(14),
-  default_template: z.enum(["clean", "bold", "classic"]).default("clean"),
+  default_template: z.enum(TEMPLATE_IDS).default("clean"),
   default_notes: optionalText(1000),
   reminders_enabled: z.boolean().default(true),
 });
@@ -87,7 +88,7 @@ export const DraftSchema = z.object({
   issueDate: z.iso.date(),
   dueDate: z.iso.date(),
   currency: z.enum(["NGN", "USD", "GBP", "EUR"]).default("NGN"),
-  template: z.enum(["clean", "bold", "classic"]),
+  template: z.enum(TEMPLATE_IDS),
   vatMode: z.enum(["off", "exclusive", "inclusive"]),
   discountKobo: z.coerce.number().int().min(0).default(0),
   shippingKobo: z.coerce.number().int().min(0).default(0),

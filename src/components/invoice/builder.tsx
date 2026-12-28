@@ -6,12 +6,14 @@ import { Check, CloudOff, Eye, Loader2, PencilLine, Plus, Send, Trash2 } from "l
 import { InvoicePaper } from "@/components/invoice/invoice-paper";
 import { SendSheet } from "@/components/invoice/send-sheet";
 import { VoidButton } from "@/components/invoice/detail-actions";
+import { TemplatePicker } from "@/components/invoice/template-picker";
 import { Button, Field, Input, Select, Textarea, cx } from "@/components/ui";
 import { saveDraft } from "@/app/actions/invoices";
 import { VAT_RATE, computeTotals, formatMoney, fromKobo, toKobo, type VatMode } from "@/lib/money";
 import { addDaysISO, todayISO } from "@/lib/format";
 import type { Business, Client, InvoiceView, Item, TemplateId } from "@/lib/types";
 import type { DraftInput } from "@/lib/schemas";
+import { isTemplateId } from "@/lib/templates";
 
 type Line = { key: string; description: string; quantity: string; price: string; vat: boolean };
 
@@ -121,7 +123,7 @@ export function InvoiceBuilder({
       setClientPhone(g.clientPhone);
       setIssueDate(g.state.issueDate);
       setDueDate(g.state.dueDate);
-      setTemplate(g.state.template);
+      if (isTemplateId(g.state.template)) setTemplate(g.state.template);
       setVatMode(g.state.vatMode);
       setDiscount(g.state.discountKobo ? fromKobo(g.state.discountKobo) : "");
       setShipping(g.state.shippingKobo ? fromKobo(g.state.shippingKobo) : "");
@@ -536,22 +538,14 @@ export function InvoiceBuilder({
                 );
               })}
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <Field label="VAT" htmlFor={`${ids}-vat`}>
-                <Select id={`${ids}-vat`} value={vatMode} onChange={(e) => setVatMode(e.target.value as VatMode)}>
-                  <option value="off">No VAT</option>
-                  <option value="exclusive">7.5% added on top</option>
-                  <option value="inclusive">7.5% included in prices</option>
-                </Select>
-              </Field>
-              <Field label="Template" htmlFor={`${ids}-tpl`}>
-                <Select id={`${ids}-tpl`} value={template} onChange={(e) => setTemplate(e.target.value as TemplateId)}>
-                  <option value="clean">Clean</option>
-                  <option value="bold">Bold</option>
-                  <option value="classic">Classic</option>
-                </Select>
-              </Field>
-            </div>
+            <Field label="VAT" htmlFor={`${ids}-vat`}>
+              <Select id={`${ids}-vat`} value={vatMode} onChange={(e) => setVatMode(e.target.value as VatMode)}>
+                <option value="off">No VAT</option>
+                <option value="exclusive">7.5% added on top</option>
+                <option value="inclusive">7.5% included in prices</option>
+              </Select>
+            </Field>
+            <TemplatePicker value={template} onChange={setTemplate} brand={business?.brand_color ?? "#4F46E5"} name={`${ids}-template`} />
 
             {extrasOpen ? (
               <div className="animate-rise grid grid-cols-2 gap-4">
