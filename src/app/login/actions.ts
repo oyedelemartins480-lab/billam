@@ -6,10 +6,9 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { env, isSupabaseConfigured } from "@/lib/env";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { safeNext } from "@/lib/safe-next";
 
 export type LoginState = { status: "idle" | "sent" | "error"; message?: string; email?: string };
-
-const safeNext = (next: string | null) => (next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard");
 
 export async function sendMagicLink(_prev: LoginState, form: FormData): Promise<LoginState> {
   const parsed = z.email().safeParse(String(form.get("email") ?? "").trim().toLowerCase());

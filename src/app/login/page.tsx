@@ -4,11 +4,12 @@ import { LoginForm } from "./login-form";
 import { Card, Logo } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Sign in" };
+import { safeNext } from "@/lib/safe-next";
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const { next, error } = await searchParams;
-  const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
-  const sending = safeNext.startsWith("/invoices/new");
+  const target = safeNext(next);
+  const sending = target.startsWith("/invoices/new");
 
   return (
     <main className="grid min-h-dvh place-items-center px-4 py-10">
@@ -26,7 +27,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               That sign-in link has expired or was already used. Request a new one below.
             </p>
           )}
-          <LoginForm next={safeNext} />
+          <LoginForm next={target} />
         </Card>
         <p className="mt-6 text-center text-sm text-subtle">New here? The same link creates your account.</p>
       </div>

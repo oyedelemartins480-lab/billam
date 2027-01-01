@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getBusiness, getUser } from "@/lib/data";
 import { BusinessSchema, firstError } from "@/lib/schemas";
 import type { TemplateId } from "@/lib/templates";
+import { safeNext } from "@/lib/safe-next";
 
 export type ActionState = { ok?: boolean; error?: string; fieldErrors?: Record<string, string> };
 
@@ -69,7 +70,7 @@ export async function createBusiness(_prev: ActionState, form: FormData): Promis
   }
 
   const next = String(form.get("next") ?? "");
-  redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/invoices/new?welcome=1");
+  redirect(safeNext(next, "/invoices/new?welcome=1"));
 }
 
 /** Saves settings. Only the fields present in the form are validated and changed. */
